@@ -31,6 +31,19 @@ detect → instrument → extract → connect to Locize → AI-translate → dow
 is version-matched to the installed CLI; regenerate it from the command instead of
 keeping a copy here.
 
+## Setting Locize up
+
+- API keys and personal access tokens only on a server or in CI: never in client code, in a
+  `VITE_`, `NEXT_PUBLIC_`, `PUBLIC_`, `NUXT_PUBLIC_` or `REACT_APP_` variable in a file a
+  production build reads, or in the build output (`grep -rlE "lz_(api|pat)_" dist/` lists no
+  file).
+- Each key with the smallest role (`read only`, `user`, `admin`), only the versions it needs,
+  and allowed IP addresses (not on the token your MCP client uses: the tools that go through
+  the API stop working with it).
+- saveMissing in development only; in production the app loads a version published on purpose
+  from the CDN, not `latest`.
+- The full rules: the Best practices page of the Locize docs (`/docs/best-practices`).
+
 ## Rules
 
 - Use `preferred` terms; treat `forbidden` terms as never-allowed.

@@ -5,12 +5,13 @@ Conventions and setup for using [Locize](https://www.locize.com) from AI coding 
 client) — so an agent translates, reviews, and lints terminology to your project's
 standards, right in your editor.
 
-There are two halves, and they live in different repos:
+There are three parts, and they live in two repos:
 
 | | Where | What it covers |
 |---|---|---|
 | **Setting i18n up** | [`i18next-localization` skill](https://github.com/i18next/i18next-cli/tree/main/skills/i18next-localization) | Hardcoded strings → localized app |
 | **Translating well** | this repo | Glossary, tone, translation memory |
+| **Running Locize safely** | this repo | Keys, roles, saveMissing, CDN, backups |
 
 To install the setup skill:
 
@@ -19,7 +20,8 @@ npx skills add i18next/i18next-cli
 ```
 
 It ships with [i18next-cli](https://github.com/i18next/i18next-cli) so it stays version-matched
-to the commands it drives. The rest of this repo is what governs the translations afterwards.
+to the commands it drives. The rest of this repo governs how Locize is set up and how the
+translations are made afterwards.
 
 ## Install as a plugin
 
@@ -48,6 +50,7 @@ What you get:
 |---|---|
 | `i18next-localization` | Hardcoded strings to a localized app (vendored from [i18next-cli](https://github.com/i18next/i18next-cli/tree/main/skills/i18next-localization); refresh as [MAINTAINING.md](./MAINTAINING.md) says) |
 | `locize-translation-conventions` | Translate, review and lint terminology against the project's glossary, style guide and translation memory |
+| `locize-best-practices` | Connect an app to Locize and take it live by the rules of the docs page Best practices: keys only on a server or in CI, the smallest role, saveMissing in development only, a published version on the CDN, backups, confidential texts |
 | MCP server `locize` | `https://mcp.locize.app`: tools for translations, context (glossary, style guide, TM, screenshots), quality review and releases |
 
 What the plugin runs and sends:
@@ -57,12 +60,14 @@ What the plugin runs and sends:
   - **change** translations, languages, versions, namespaces and workspaces (`update_translations`, `report_missing_keys`, `add_language`, `change_languages`, `copy_language`, `add_version`, `copy_version`, `create_workspace`, `rename_namespace`); copying overwrites the target;
   - **delete** a namespace, a version or a language with all its translations (`delete_namespace`, `delete_version`, `remove_language`), and merge a workspace into its parent project (`merge_workspace`);
   - **publish** a version to the Locize CDN, from where your app loads it (`publish_version`);
+  - **add a tenant** to a project, billed together with the parent from then on (`create_tenant`);
   - **use the project's AI credits** by starting an AI review (`start_ai_review`).
 
   Workspaces were called branches until Locize v3; `create_branch`, `merge_branch` and `list_branches` still work under their old names.
 
-  They cannot pay, send messages or change who has access to a project. The tools that overwrite, delete or publish are marked as destructive (MCP `destructiveHint`), and your agent asks before calling a tool you have not allowed. With a Personal Access Token, the `read` scope limits the server to the read tools.
+  They cannot pay, send messages or change who has access to an existing project; `create_tenant` adds a tenant to your bill, so the agent asks you first. The tools that overwrite, delete or publish are marked as destructive (MCP `destructiveHint`), and your agent asks before calling a tool you have not allowed. With a Personal Access Token, the `read` scope limits the server to the read tools.
 - The `i18next-localization` skill has the agent run [i18next-cli](https://github.com/i18next/i18next-cli) with `npx`, which downloads it from the npm registry. When you choose to connect a Locize project, the CLI uploads your translation files to the Locize API (`api.locize.app`) with that project's API key and downloads translations from Locize; without Locize it works on your local files only.
+- The `locize-best-practices` skill has the agent read your setup and, after a production build, run `grep` over the build output (file names only); to remove unused keys, it runs `npx i18next-cli extract`. Before a sync that deletes in Locize the keys your code no longer uses (`npx i18next-cli locize-sync`, `locize sync`), it runs a dry run and asks you first. It tells you what to change in Locize itself (keys, roles, backups, caching) instead of changing it.
 - Nothing else: no telemetry, no other services.
 
 Privacy policy: <https://www.locize.com/privacy>. Support: <https://www.locize.com/support> or support@locize.com.
