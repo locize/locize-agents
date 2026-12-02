@@ -5,13 +5,14 @@ Conventions and setup for using [Locize](https://www.locize.com) from AI coding 
 client) — so an agent translates, reviews, and lints terminology to your project's
 standards, right in your editor.
 
-There are three parts, and they live in two repos:
+There are four parts, and they live in two repos:
 
 | | Where | What it covers |
 |---|---|---|
 | **Setting i18n up** | [`i18next-localization` skill](https://github.com/i18next/i18next-cli/tree/main/skills/i18next-localization) | Hardcoded strings → localized app |
 | **Translating well** | this repo | Glossary, tone, translation memory |
 | **Running Locize safely** | this repo | Keys, roles, saveMissing, CDN, backups |
+| **Connecting existing files** | this repo | Translation files of other libraries (gettext, Android, iOS, Rails, next-intl, …) synced with locize-cli |
 
 To install the setup skill:
 
@@ -51,6 +52,7 @@ What you get:
 | `i18next-localization` | Hardcoded strings to a localized app (vendored from [i18next-cli](https://github.com/i18next/i18next-cli/tree/main/skills/i18next-localization); refresh as [MAINTAINING.md](./MAINTAINING.md) says) |
 | `locize-translation-conventions` | Translate, review and lint terminology against the project's glossary, style guide and translation memory |
 | `locize-best-practices` | Connect an app to Locize and take it live by the rules of the docs page Best practices: keys only on a server or in CI, the smallest role, saveMissing in development only, a published version on the CDN, backups, confidential texts |
+| `locize-sync-translation-files` | Connect an app's existing translation files of a library other than i18next (next-intl, vue-i18n, Rails YAML, Android, iOS strings and String Catalogs, gettext, Java, .NET, Fluent, XLIFF, …) to Locize with locize-cli: the right `--format` and paths, a dry run, the first import, then `sync` and `download` |
 | MCP server `locize` | `https://mcp.locize.app`: tools for translations, context (glossary, style guide, TM, screenshots), quality review and releases |
 
 What the plugin runs and sends:
@@ -68,6 +70,7 @@ What the plugin runs and sends:
   They cannot pay, send messages or change who has access to an existing project; `create_tenant` adds a tenant to your bill, so the agent asks you first. The tools that overwrite, delete or publish are marked as destructive (MCP `destructiveHint`), and your agent asks before calling a tool you have not allowed. With a Personal Access Token, the `read` scope limits the server to the read tools.
 - The `i18next-localization` skill has the agent run [i18next-cli](https://github.com/i18next/i18next-cli) with `npx`, which downloads it from the npm registry. When you choose to connect a Locize project, the CLI uploads your translation files to the Locize API (`api.locize.app`) with that project's API key and downloads translations from Locize; without Locize it works on your local files only.
 - The `locize-best-practices` skill has the agent read your setup and, after a production build, run `grep` over the build output (file names only); to remove unused keys, it runs `npx i18next-cli extract`. Before a sync that deletes in Locize the keys your code no longer uses (`npx i18next-cli locize-sync`, `locize sync`), it runs a dry run and asks you first. It tells you what to change in Locize itself (keys, roles, backups, caching) instead of changing it.
+- The `locize-sync-translation-files` skill has the agent run [locize-cli](https://github.com/locize/locize-cli) with `npx`, which downloads it from the npm registry. It uploads your translation files to the Locize API and writes the translations from Locize back into them, with the key or login you give it. A sync rewrites your files (comments are lost), can delete language folders in the path it is given, and deletes in Locize the keys you deleted in your source file; so the agent asks for a clean working tree, runs a dry run first and asks you before anything is deleted, and checks the files with `git status` and `git diff` after every run.
 - Nothing else: no telemetry, no other services.
 
 Privacy policy: <https://www.locize.com/privacy>. Support: <https://www.locize.com/support> or support@locize.com.

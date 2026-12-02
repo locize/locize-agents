@@ -2,10 +2,11 @@
 
 ## The Locize skills have a copy on the MCP server
 
-The Locize MCP server serves both Locize skills over MCP (`locize-mcp-server/skills/<name>/SKILL.md`), so a client without this plugin gets them too. A change to a skill here goes there as well.
+The Locize MCP server serves the three Locize skills over MCP (`locize-mcp-server/skills/<name>/SKILL.md`), so a client without this plugin gets them too. A change to a skill here goes there as well.
 
 - `locize-translation-conventions`: the server's copy differs in one line only (it says to use the `i18next-localization` skill "if it is installed"). `CONVENTIONS.md` carries the same rules in shorter words (Gemini loads it, and users copy it into their own files), so a rule change goes there too.
 - `locize-best-practices`: the server's copy is identical. Its rules come from the Best practices page of the Locize docs (`/docs/best-practices`), so a rule changed on that page changes both copies, the section "Setting Locize up" in `CONVENTIONS.md` and step 7 of i18next-cli's agent prompt (`src/localize/agent-prompt.ts`, Locize only) where it touches rules 1, 2, 3 or 4.
+- `locize-sync-translation-files`: the server's copy is identical. Its commands follow locize-cli (options and defaults in `src/cli.js`, what `sync` and `download` write and delete in `src/sync.js` and `src/download.js`, the path masks and Android's language codes in `src/parseLocalLanguage.js` and `src/localPaths.js`) and the docs pages Getting started and locize-cli (`/docs/getting-started`, `/docs/integration/cli`), so a changed option, default or first-import command there changes both copies and the section "Syncing existing translation files" in `CONVENTIONS.md`.
 
 A skill change ships with a new plugin version: raise `version` in every manifest, as listed in the next section.
 
