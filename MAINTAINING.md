@@ -36,7 +36,7 @@ The whole repo is the plugin, so every file in it ships with the plugin. From an
 - Only Markdown, text, JSON, YAML and PNG, JPEG, GIF, WebP or ICO images, each with its extension; `LICENSE`, a README, `.gitignore` and the plugin icon are the exceptions. 1.0.2 was refused with `.cursorrules` as the only file without one.
 - No scripts or other programs, and nothing that starts with `#!`.
 - No `package.json`, lockfile, `.npmrc` or other package-manager configuration.
-- In `.claude-plugin/`, only `plugin.json` and `marketplace.json`.
+- In `.claude-plugin/`, only `plugin.json`, `marketplace.json` and the plugin icon `icon.png`: the directory's check of 1.1.0 (2026-12-05) asked for the icon there. It is a copy of `assets/logo.png`, so change both together.
 - No `CLAUDE.md`, `CLAUDE.local.md` or `AGENTS.md`, in any case and in any folder. 1.0.8 passed with `CLAUDE.md` and `AGENTS.md` on 2026-11-23 and was refused for them on 11-27, so the copy-in template is `CONVENTIONS.md`.
 
 ## Pushing during a review

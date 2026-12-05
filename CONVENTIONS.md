@@ -35,7 +35,7 @@ keeping a copy here.
 
 For an app whose translations already live in files of another library (gettext `.po`,
 Android `strings.xml`, iOS `.strings` and `.xcstrings`, Rails YAML, next-intl or vue-i18n
-JSON, Java `.properties`, .NET `.resx`, …), use locize-cli 12.13.3 or later
+JSON, Java `.properties`, .NET `.resx`, …), use locize-cli 12.13.4 or later
 (`npx locize-cli --version`): `sync` sends the source language's keys and writes every
 language back into the files, `download` only writes. The skill
 `locize-sync-translation-files` has the formats, the path masks and the traps.

@@ -16,7 +16,7 @@ Locize holds the translations.
 - Keys and roles: the `locize-best-practices` skill, rules 1 and 2; deleting keys in Locize:
   its rule 6. Translating strings: the `locize-translation-conventions` skill.
 
-Run the CLI as `npx locize-cli <command>`: this skill needs locize-cli 12.13.3 or later
+Run the CLI as `npx locize-cli <command>`: this skill needs locize-cli 12.13.4 or later
 (`npx locize-cli --version`; an older copy in the project or in npx's cache: use
 `npx locize-cli@latest`) and Node.js 22 or later; without Node.js (an Android, iOS or Ruby
 CI), its README has a binary. Every option takes a value (`--dry true`, not `--dry`). Write
@@ -121,7 +121,7 @@ your answer. The sync needs a key that writes; one that adds languages needs the
 
 ## 3. What sync does to the files
 
-Verified against locize-cli 12.13.3, before you run it:
+Verified against locize-cli 12.13.4, before you run it:
 
 - It writes **every language** back from Locize, the source too: keys sorted, written anew.
   Anything outside a key and its text is lost: comments, gettext `#:` and `#.` lines. Review

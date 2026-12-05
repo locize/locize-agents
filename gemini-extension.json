@@ -1,6 +1,6 @@
 {
   "name": "locize",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Locize translation management over MCP (translations, glossary, style guide, translation memory, screenshot context) plus the conventions agents should follow for translating, for syncing existing translation files and for setting Locize up.",
   "contextFileName": "CONVENTIONS.md",
   "mcpServers": {
