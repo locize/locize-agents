@@ -28,7 +28,7 @@ translations are made afterwards.
 
 Everything in this repo, plus the `i18next-localization` skill and the Locize MCP server, ships
 as one plugin. The MCP server authenticates via OAuth on first use (or a
-[Personal Access Token](https://www.locize.com/docs/integration/personal-access-tokens) if you
+[Personal Access Token](https://www.locize.com/docs/integration/api/keys#personal-access-tokens) if you
 prefer to configure it by hand).
 
 ```bash
@@ -93,7 +93,7 @@ claude mcp add --transport http locize https://mcp.locize.app
 
 For Claude Desktop, Cursor, VS Code, and other clients, add `https://mcp.locize.app`
 as a custom MCP connector and complete the OAuth flow, or use a
-[Personal Access Token](https://www.locize.com/docs/integration/personal-access-tokens)
+[Personal Access Token](https://www.locize.com/docs/integration/api/keys#personal-access-tokens)
 (`read` scope is enough for the context tools below). Full setup:
 <https://www.locize.com/docs/integration/mcp>.
 

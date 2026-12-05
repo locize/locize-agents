@@ -35,13 +35,15 @@ keeping a copy here.
 
 For an app whose translations already live in files of another library (gettext `.po`,
 Android `strings.xml`, iOS `.strings` and `.xcstrings`, Rails YAML, next-intl or vue-i18n
-JSON, Java `.properties`, .NET `.resx`, …), use locize-cli 12.13 or later
+JSON, Java `.properties`, .NET `.resx`, …), use locize-cli 12.13.3 or later
 (`npx locize-cli --version`): `sync` sends the source language's keys and writes every
 language back into the files, `download` only writes. The skill
 `locize-sync-translation-files` has the formats, the path masks and the traps.
 
 - The project's source language has exactly the code of the source files (`en` is not
-  `en-US`). A `.locize` in the repository root names the project ID, never a key.
+  `en-US`): otherwise rename the source language in Locize or the files, never add the
+  files' code as a further language (the sync would take them for that language's
+  translations). A `.locize` in the repository root names the project ID, never a key.
 - A sync writes every file anew (comments are lost), and a mask with a language folder
   deletes the other language folders in `--path`: a clean working tree first, a dry run
   (`--dry true`), then `git status` and `git diff` after the run.

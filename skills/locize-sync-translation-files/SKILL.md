@@ -16,7 +16,7 @@ Locize holds the translations.
 - Keys and roles: the `locize-best-practices` skill, rules 1 and 2; deleting keys in Locize:
   its rule 6. Translating strings: the `locize-translation-conventions` skill.
 
-Run the CLI as `npx locize-cli <command>`: this skill needs locize-cli 12.13 or later
+Run the CLI as `npx locize-cli <command>`: this skill needs locize-cli 12.13.3 or later
 (`npx locize-cli --version`; an older copy in the project or in npx's cache: use
 `npx locize-cli@latest`) and Node.js 22 or later; without Node.js (an Android, iOS or Ruby
 CI), its README has a binary. Every option takes a value (`--dry true`, not `--dry`). Write
@@ -79,10 +79,23 @@ without `--path-mask` it is `{{language}}/{{namespace}}`.
 With the Locize MCP server, `list_projects(projectId)` answers these; without it, ask the user.
 
 - **Source language:** `referenceLanguage` must be the code of the source files in the path,
-  exactly (`en` is not `en-US`, `pt-BR` is not `pt_BR`). A source
-  language that does not match makes the sync create a second language and send the source
-  texts to it, not to the source; without `--languages` it also deletes every local file it
-  then cannot fill.
+  exactly (`en` is not `en-US`, `pt-BR` is not `pt_BR`). If it is not, make them match
+  before the first run and let the user choose how.
+  - Rename the project's source language in the Locize app (an admin or manager: the
+    language's menu in the project, **rename**, with **Rename in all versions** switched on
+    where it shows; renamed in one version only, the project's source language stays and the
+    new code becomes a further language). This leaves the app as it is, but changes the code
+    for every other app that already loads the project from the CDN. Not possible in a
+    tenant or a workspace.
+  - Or rename the source files' folder or file to the project's code, which changes the
+    code the app uses. In an `.xcstrings` catalog the code is inside the file, so only the
+    first way fits there.
+  - Adding the files' code to the project as a further language does not fix it. The sync
+    then takes the source files for that language's translations, sends no source texts and
+    can rewrite those files from what Locize has.
+  - Where the project lacks the files' code, the first import (section 4) stops before any
+    change, also with `--dry true` ("Stopped before any change"). Where the project already
+    has that code, nothing stops it.
 - **Languages:** every language of the files with the same code (`languages`). The sync
   creates a missing one only when it finds the language as a folder (`{{language}}/…`) or you
   name it with `--languages`, and only with a key that may (the admin role, or any key that
@@ -108,7 +121,7 @@ your answer. The sync needs a key that writes; one that adds languages needs the
 
 ## 3. What sync does to the files
 
-Verified against locize-cli 12.13, before you run it:
+Verified against locize-cli 12.13.3, before you run it:
 
 - It writes **every language** back from Locize, the source too: keys sorted, written anew.
   Anything outside a key and its text is lost: comments, gettext `#:` and `#.` lines. Review
@@ -145,8 +158,13 @@ npx locize-cli sync --path <path> --format <format> [--path-mask "<mask>"] \
   empty), or, for a language the project lacks, as `language "<code>" exists locally but not
   in your locize project`: the run creates it; check that it is a real language with the
   right code.
-  - That line for the language of the source files: the project's source language has
-    another code. Stop (section 2).
+  - `Stopped before any change` instead of these lines: no file of the source language
+    matched. Either its code differs from the project's (section 2), or `--format`, the mask
+    or a missing `--reference-language-path-mask` (section 5) does not fit the source file.
+    The run changed nothing; fix the cause and run the dry run again.
+  - In a project without keys, the source language needs its own `adding` line. Without
+    one, the CLI did not read the source file as the source (section 2, or the causes
+    above): stop.
   - No `adding` or `nothing to update` line at all: the CLI found none of the files (mask,
     path or source language). Never run it like that.
   - A file in none of these lines: the mask does not match it. Fix the mask; if none fits,

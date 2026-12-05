@@ -6,15 +6,15 @@
     "email": "support@locize.com"
   },
   "metadata": {
-    "description": "Locize plugins for AI coding agents: i18next localization, translation conventions and the Locize MCP server.",
-    "version": "1.0.10"
+    "description": "Locize plugins for AI coding agents: i18next localization, translation conventions, Locize best practices, syncing existing translation files and the Locize MCP server.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "locize",
       "source": "./",
-      "version": "1.0.10",
-      "description": "i18next localization skill, Locize translation conventions and the Locize MCP server (translations, glossary, style guide, translation memory, screenshots) in one plugin. Its MCP tools can change, delete and publish translations, languages, versions and namespaces in your Locize projects (see the README).",
+      "version": "1.1.0",
+      "description": "i18next localization skill, Locize translation conventions and best practices, syncing an app's existing translation files with locize-cli, and the Locize MCP server (translations, glossary, style guide, translation memory, screenshots) in one plugin. Its MCP tools can change, delete and publish translations, languages, versions and namespaces in your Locize projects (see the README).",
       "category": "productivity",
       "keywords": [
         "i18n",
