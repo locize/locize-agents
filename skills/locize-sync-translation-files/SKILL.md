@@ -16,10 +16,10 @@ Locize holds the translations.
 - Keys and roles: the `locize-best-practices` skill, rules 1 and 2; deleting keys in Locize:
   its rule 6. Translating strings: the `locize-translation-conventions` skill.
 
-Run the CLI as `npx locize-cli <command>`: this skill needs locize-cli 12.13.4 or later
+Run the CLI as `npx locize-cli <command>`: this skill needs locize-cli 12.14.2 or later
 (`npx locize-cli --version`; an older copy in the project or in npx's cache: use
 `npx locize-cli@latest`) and Node.js 22 or later; without Node.js (an Android, iOS or Ruby
-CI), its README has a binary. Every option takes a value (`--dry true`, not `--dry`). Write
+CI), its README has a binary. Give every option a value (`--dry true`, not `--dry`). Write
 `--ver` for a Locize version, never `--version`, which prints the CLI's version.
 
 ## 1. Recognize the files
@@ -121,7 +121,7 @@ your answer. The sync needs a key that writes; one that adds languages needs the
 
 ## 3. What sync does to the files
 
-Verified against locize-cli 12.13.4, before you run it:
+Verified against locize-cli 12.14.2, before you run it:
 
 - It writes **every language** back from Locize, the source too: keys sorted, written anew.
   Anything outside a key and its text is lost: comments, gettext `#:` and `#.` lines. Review
@@ -132,8 +132,10 @@ Verified against locize-cli 12.13.4, before you run it:
   named like a language other than the source and writes the target languages anew. Other
   files in them go too (gettext's `.mo`), and with `--path src` so would `src/it/` or
   `src/ts/`. `--language`, `--languages` or `--namespace` skip that deletion.
-- `--dry true` lists what would be sent to and deleted in Locize. It writes nothing and does
-  **not** list what it would write into or delete from the files.
+- `--dry true` lists what would be sent to and deleted in Locize, and the source texts that
+  would be replaced in the file (`N texts in en/common differ from Locize, your file would
+  get the texts from Locize`). It writes nothing and does **not** list what else it would
+  write into or delete from the files.
 
 So: a clean working tree first (commit or stash, ask the user), then a dry run, then the run,
 then `git status` and `git diff`. Restore what should not have changed (`git checkout -- <path>`)
@@ -215,7 +217,10 @@ npx locize-cli sync --path app/src/main/res --path-mask "values-{{language}}/{{n
   automatically. Keys deleted in the source file are deleted in Locize in every language:
   dry run first, show them to the user, and use `--skip-delete true` where they should stay
   (`locize-best-practices`, rule 6).
-- **A changed source text:** not sent unless `--update-values true`; add `--auto-translate true`
+- **A changed source text:** not sent unless `--update-values true`; without it, the sync puts
+  the text from Locize back into the file and names it (`N texts in en/common differ from
+  Locize, …`). The CLI does not know which side changed, and `--update-values true` replaces
+  the texts in Locize: ask the user when the change is not yours. Add `--auto-translate true`
   to have it translated again.
 - **Translations into the files:** the sync writes them; `download` with the same path options
   only writes, and sends and deletes nothing. Commit the result like any other change.
