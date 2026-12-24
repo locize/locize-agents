@@ -54,9 +54,9 @@ So you know the shape before you start, and can tell the user:
 
 Run `instrument --dry-run` first and show the user the plan. After applying,
 inspect the git diff and the warnings: in a Next.js app it writes next-i18next's
-calls (`await getT()` in Server Components, `useT()` in Client Components) and
-lists the texts it left, such as those of components both render. Commit before
-extracting.
+calls (`await getT()` in Server Components, `useT()` in Client Components and in
+components that both render) and lists the texts it left, with the reason and what
+to do. Commit before extracting.
 
 **The runtime library is your job, not the CLI's.** `init` writes config; it does
 not install anything. `init` is an interactive wizard, so run it with `--yes` and
@@ -65,7 +65,10 @@ short note about the setup in `AGENTS.md` for future agent sessions. If `i18next
 and its framework binding (`i18next` + `react-i18next` for React, and the
 matching binding for other stacks) and add an i18n init file **before**
 instrumenting. Otherwise `instrument` wraps strings in `t()` calls against a
-package that isn't there, and the app breaks at runtime.
+package that isn't there, and the app breaks at runtime. For Next.js, install
+`next-i18next i18next react-i18next`; in the App Router, use `getT()` in Server
+Components, `useT()` in Client Components and `createProxy()` for the language
+routing (setup: https://www.i18next.com/next/app-router/setup).
 
 The flow also stops at locale files in the repo. **CDN delivery is a separate,
 optional step** the CLI prints at the end (`npm install i18next-locize-backend`,
@@ -79,7 +82,9 @@ for the package and the current guide per stack.
 
 Short version: **Vue** → `i18next-cli-vue`, **Svelte** → `i18next-cli-plugin-svelte`,
 both added to the `plugins` array in `i18next.config.ts`. Do not wrap strings in
-those files by hand.
+those files by hand. **Astro** → `i18next-cli-plugin-astro`, for `extract`,
+`status` and `lint` only: `instrument` does not read `.astro` files, so move the
+text of the templates into `t()` calls by hand.
 
 ## ICU or MF2 message syntax
 
